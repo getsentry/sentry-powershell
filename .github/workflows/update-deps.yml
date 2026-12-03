@@ -46,6 +46,9 @@ jobs:
           - name: PowerShell Test v7.5
             path: tests/test-pwsh-7.5.props
             pattern: '^v7\.5\.\d+$'
+          - name: PowerShell Test v7.6
+            path: tests/test-pwsh-7.6.props
+            pattern: '^v7\.6\.\d+$'
           - name: PowerShell Test latest
             path: tests/test-pwsh-latest.props
     steps:

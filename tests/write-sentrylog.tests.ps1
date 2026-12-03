@@ -5,7 +5,6 @@ BeforeAll {
     function StartSentryForLogTests {
         Start-Sentry {
             $_.Dsn = 'https://key@127.0.0.1/1'
-            $_.EnableLogs = $true
             $_.SetBeforeSendLog([System.Func[Sentry.SentryLog, Sentry.SentryLog]] {
                     param([Sentry.SentryLog]$log)
                     $script:logs.Add($log)
