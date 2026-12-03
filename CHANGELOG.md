@@ -6,7 +6,7 @@
 
 - This release uses version 7 of the Sentry SDK for .NET. Read its [upgrade notes](https://github.com/getsentry/sentry-dotnet/blob/main/CHANGELOG.md#700) if you set .NET SDK options in `Start-Sentry`.
 - `EnableLogs` is removed. `Write-SentryLog` already sent logs without it, so nothing changes for logs. Remove `$_.EnableLogs = $true` from your `Start-Sentry` block, because setting it now fails with "The property 'EnableLogs' cannot be found" and Sentry doesn't start. To drop logs, use `$_.SetBeforeSendLog([System.Func[Sentry.SentryLog, Sentry.SentryLog]] { $null })`. ([#156](https://github.com/getsentry/sentry-powershell/pull/156))
-- `EnableMetrics` is removed. To drop metrics, use `SetBeforeSendMetric` and return `$null`.
+- `EnableMetrics` is removed. To drop metrics, use `SetBeforeSendMetric` and return `$null`. ([#156](https://github.com/getsentry/sentry-powershell/pull/156))
 
 ### Features
 
