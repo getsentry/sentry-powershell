@@ -10,7 +10,7 @@
 
 ### Features
 
-- Add support for .NET 11 / PowerShell 7.7, the version that Windows will ship by default. ([#156](https://github.com/getsentry/sentry-powershell/pull/156))
+- Add support for PowerShell 7.7, which runs on .NET 11. ([#156](https://github.com/getsentry/sentry-powershell/pull/156))
 
 ### Dependencies
 
