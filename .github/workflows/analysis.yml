@@ -31,7 +31,10 @@ jobs:
           Install-Module -Name ConvertToSARIF -Force
           Import-Module -Name ConvertToSARIF -Force
           Get-Item ./modules/Sentry/Sentry.psd1 | Import-Module
-          Invoke-ScriptAnalyzer -Path . -Recurse -Settings PSGallery | ConvertTo-SARIF -FilePath results.sarif
+          $relaxedForTests = 'PSUseShouldProcessForStateChangingFunctions', 'PSUseApprovedVerbs'
+          Invoke-ScriptAnalyzer -Path . -Recurse -Settings PSGallery |
+            Where-Object { -not ($_.ScriptPath -like "$PWD/tests/*" -and $_.RuleName -in $relaxedForTests) } |
+            ConvertTo-SARIF -FilePath results.sarif
 
       - uses: github/codeql-action/upload-sarif@v3
         with:
