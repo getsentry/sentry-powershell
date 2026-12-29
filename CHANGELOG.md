@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Dependencies
+
+- Bump Dotnet SDK from v7.1.0 to v7.1.1 ([#165](https://github.com/getsentry/sentry-powershell/pull/165))
+  - [changelog](https://github.com/getsentry/sentry-dotnet/blob/main/CHANGELOG.md#711)
+  - [diff](https://github.com/getsentry/sentry-dotnet/compare/7.1.0...7.1.1)
+
 ## 0.6.0
 
 ### Breaking Changes
